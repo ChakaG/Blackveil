@@ -186,56 +186,95 @@ cron-задание и каталог /opt/blacklist-manager.
 
 ## ❓ FAQ
 
-<details> <summary><b>Почему iptables-legacy, а не nftables?</b></summary>
-ipset (в отличие от nft set) не работает с nftables-бэкендом. Скрипт
-автоматически переключает alternatives на iptables-legacy / ip6tables-legacy
+<details>
+<summary><b>Почему iptables-legacy, а не nftables?</b></summary>
+
+<br>
+
+`ipset` (в отличие от `nft set`) не работает с nftables-бэкендом. Скрипт
+автоматически переключает alternatives на `iptables-legacy` / `ip6tables-legacy`
 и перезагружает UFW, чтобы правила остались в одном стеке.
 
-</details><details> <summary><b>Не сломает ли это Docker / Kubernetes?</b></summary>
-Нет. Скрипт не трогает nft flush ruleset и не вмешивается в чужие
-цепочки. Если при установке обнаружены DOCKER-* или KUBE-*, будет выведено
-предупреждение — проверьте итоговые правила вручную.
+</details>
 
-</details><details> <summary><b>Совместим ли с fail2ban?</b></summary>
-Да. fail2ban работает через собственные цепочки (f2b-*) в before.rules,
-Blackveil — через отдельную BLACKLIST_MANAGER в iptables-legacy.
+<details>
+<summary><b>Не сломает ли это Docker / Kubernetes?</b></summary>
+
+<br>
+
+Нет. Скрипт **не трогает** `nft flush ruleset` и не вмешивается в чужие
+цепочки. Если при установке обнаружены `DOCKER-*` или `KUBE-*`, будет
+выведено предупреждение — проверьте итоговые правила вручную.
+
+</details>
+
+<details>
+<summary><b>Совместим ли с fail2ban?</b></summary>
+
+<br>
+
+Да. `fail2ban` работает через собственные цепочки (`f2b-*`) в `before.rules`,
+Blackveil — через отдельную `BLACKLIST_MANAGER` в `iptables-legacy`.
 Конфликтов нет.
 
-</details><details> <summary><b>Что будет, если я заблокирую сам себя?</b></summary>
-Добавьте свой IP в whitelist заранее:
+</details>
+
+<details>
+<summary><b>Что будет, если я заблокирую сам себя?</b></summary>
+
+<br>
+
+Добавьте свой IP в whitelist **заранее**:
 
 ```bash
 sudo bash manager.sh    # пункт 7 — добавить в WHITELIST
 ```
-Whitelist обрабатывается первым (RETURN), поэтому трафик пройдёт даже
+
+Whitelist обрабатывается первым (`RETURN`), поэтому трафик пройдёт, даже
 если адрес есть в блэклисте.
 
-</details><details> <summary><b>Как обновить списки вручную?</b></summary>
+</details>
+
+<details>
+<summary><b>Как обновить списки вручную?</b></summary>
+
+<br>
+
 ```bash
 sudo bash manager.sh --update
 ```
+
 </details>
+
+---
+
 ## 🤝 Contributing
+
 PR и issues приветствуются.
 
 ```bash
 git clone https://github.com/ChakaG/blackveil.git
 cd blackveil
-```
 # правки, тесты на чистой VM
+```
+
 Если нашли баг — откройте issue с:
 
-версией Ubuntu (lsb_release -a),
+- версией Ubuntu (`lsb_release -a`);
+- выводом `sudo bash manager.sh --stats`;
+- последними 40 строками `/opt/blacklist-manager/manager.log`.
 
-выводом sudo bash manager.sh --stats,
-
-последними 40 строками /opt/blacklist-manager/manager.log.
+---
 
 ## 📄 Лицензия
-MIT — см. файл LICENSE.
+
+MIT — см. файл [LICENSE](./LICENSE).
+
+---
 
 <div align="center">
-Blackveil — невидимая стена для сканеров.
+
+**Blackveil** — невидимая стена для сканеров.
 
 Сделано с ❤️ для тех, кто устал от шума в логах.
 
