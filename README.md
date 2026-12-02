@@ -219,7 +219,7 @@ sudo bash manager.sh --update
 PR и issues приветствуются.
 
 ```bash
-git clone https://github.com/<your-username>/blackveil.git
+git clone https://github.com/ChakaG/blackveil.git
 cd blackveil
 ```
 # правки, тесты на чистой VM
