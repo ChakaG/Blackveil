@@ -137,7 +137,7 @@
 ### Быстрый старт
 
 ```bash
-git clone https://github.com/<your-username>/blackveil.git
+git clone https://github.com/ChakaG/blackveil.git
 cd blackveil
 sudo bash manager.sh --setup
 ```
