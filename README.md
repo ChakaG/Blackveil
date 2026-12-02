@@ -37,19 +37,19 @@ Internet
 │
 ▼
 ┌──────────────┐
-│ INPUT chain │
+│ INPUT chain  │
 └──────┬───────┘
 │
 ▼
-┌──────────────────────┐ ┌──────────────┐
-│ BLACKLIST_MANAGER │ ───▶ │ bl_allow_* │ RETURN (whitelist)
-│ (our chain) │ ───▶ │ bl_manual_* │ DROP
-│ │ ───▶ │ bl_scanners_*│ DROP
-└──────────────────────┘ └──────────────┘
+┌───────────────────────┐       ┌──────────────────────────────────┐
+│ BLACKLIST_MANAGER     │ ───▶ │ bl_allow_* │ RETURN (whitelist)  │
+│ (our chain)           │ ───▶ │ bl_manual_* │ DROP               │
+│                       │ ───▶ │ bl_scanners_*│ DROP              │
+└───────────────────────┘       └──────────────────────────────────┘
 │
 ▼
 ┌──────────────┐
-│ UFW rules │
+│ UFW rules    │
 └──────────────┘
 ```
 
